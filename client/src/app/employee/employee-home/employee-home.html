@@ -1,0 +1,32 @@
+<mat-card>
+  <mat-card-content>
+    @if (hasEmployeeSelected() || isCreating()) {
+    <mat-card-title align="center" style="margin: 1rem">
+      {{ isCreating() ? 'Create Employee' : 'Employee Details' }}
+    </mat-card-title>
+    <app-employee-details [employee]="employeeInDetail()" (saved)="saveEmployee($event)" (deleted)="deleteEmployee($event)" (closed)="refresh()"/>
+    } @else {
+    <mat-card-title align="center" style="margin: 1rem">Employees</mat-card-title>
+    <mat-list dense>
+      @for (employee of employees(); track $index) {
+      <mat-list-item (click)="selectEmployee(employee)">
+        {{ employee.ID }} - {{ employee.firstName }}, {{ employee.lastName }}
+      </mat-list-item>
+      }
+    </mat-list>
+    }
+  </mat-card-content>
+
+  <button mat-fab color="primary" class="add-employee-btn" (click)="startCreate()">
+    <mat-icon>add</mat-icon>
+  </button>
+
+  <style>
+    .add-employee-btn {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      z-index: 1000;
+    }
+  </style>
+</mat-card>
