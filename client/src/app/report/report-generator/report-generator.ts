@@ -43,6 +43,8 @@ export class ReportGenerator implements OnInit {
 
   reportCreatedMessage = signal<String>('');
 
+  reportCreatedId = signal<number>(0);
+
   reportForm: FormGroup = new FormGroup({
     employeeId: new FormControl(),
     expenseId: new FormControl(),
@@ -91,6 +93,8 @@ export class ReportGenerator implements OnInit {
       date: ''
     };
 
+
+
     this.reportTable.data.forEach(expense => {
       report.items.push({
         id: 0,
@@ -108,6 +112,7 @@ export class ReportGenerator implements OnInit {
         this.reportForm.get('expenseId')?.setValue(0);
         this.reportTable.data = [];
         this.employeeExpenses.set([]);
+        this.reportCreatedId.set(payload.ID);
 
         this.reportCreatedMessage.set(`Report #${payload.ID} created at ${payload.date}`);
       },
@@ -136,5 +141,9 @@ export class ReportGenerator implements OnInit {
 
   removeExpense() {
     this.reportTable.data = this.reportTable.data.filter(expense => expense.ID != this.selectedExpenseId());
+  }
+
+  viewPDF() {
+    window.open(`${this.reportService.apiURL()}/reports/pdf/${this.reportCreatedId()}`);
   }
 }
